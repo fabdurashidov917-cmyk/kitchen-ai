@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>KitchenAI | Smart Kitchen Automation & Culinary Intelligence</title>
+  <!-- Google Fonts + Tailwind + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefaf5;
+      overflow-x: hidden;
+    }
+    /* Custom animations: every element moves in some way */
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes gentleFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.3); }
+      70% { box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes borderPulse {
+      0% { border-color: rgba(249, 115, 22, 0.2); }
+      50% { border-color: rgba(249, 115, 22, 0.7); }
+      100% { border-color: rgba(249, 115, 22, 0.2); }
+    }
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .floating-element {
+      animation: float 4s ease-in-out infinite;
+    }
+    .floating-slow {
+      animation: gentleFloat 3s ease-in-out infinite alternate;
+    }
+    .pulse-ring {
+      animation: pulseGlow 2s infinite;
+    }
+    .spin-icon {
+      animation: slowSpin 12s linear infinite;
+    }
+    .gradient-shimmer {
+      background: linear-gradient(120deg, #ffedd5, #fed7aa, #ffedd5);
+      background-size: 200% auto;
+      animation: shimmer 4s linear infinite;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .card-hover-effect {
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .card-hover-effect:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+      border-color: #f97316;
+    }
+    .animated-border {
+      transition: border 0.2s;
+    }
+    .animated-border:hover {
+      animation: borderPulse 0.8s infinite;
+    }
+    .logo-item {
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .logo-item:hover {
+      transform: scale(1.08) rotate(2deg);
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.1));
+    }
+    .btn-move {
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-move:hover {
+      transform: translateY(-3px);
+    }
+    .btn-move:active {
+      transform: translateY(1px);
+    }
+    .stat-number {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    /* scroll revealed animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* floating background orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, rgba(249,115,22,0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .relative-z {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Animated background orbs (continuous motion) -->
+  <div class="orb w-[400px] h-[400px] -top-32 -left-32 floating-element" style="animation-duration: 18s;"></div>
+  <div class="orb w-[500px] h-[500px] bottom-0 right-0 floating-slow" style="animation-duration: 20s; background: radial-gradient(circle, rgba(234,88,12,0.05) 0%, rgba(234,88,12,0) 70%);"></div>
+  <div class="orb w-[300px] h-[300px] top-1/3 right-[10%] floating-element" style="animation-duration: 14s; background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, rgba(245,158,11,0) 70%);"></div>
+
+  <!-- Navigation (simple with micro movement) -->
+  <nav class="relative z-20 max-w-7xl mx-auto px-6 py-5 flex justify-between items-center flex-wrap gap-4">
+    <div class="text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-amber-600 floating-slow">
+      <i class="fas fa-utensils mr-2 text-orange-500"></i> KitchenAI<span class="text-orange-500">+</span>
+    </div>
+    <div class="flex gap-6 text-gray-700 font-medium">
+      <a href="#" class="hover:text-orange-600 transition-all hover:translate-x-1 inline-block">Dashboard</a>
+      <a href="#" class="hover:text-orange-600 transition-all hover:translate-x-1 inline-block">Solutions</a>
+      <a href="#" class="hover:text-orange-600 transition-all hover:translate-x-1 inline-block">Pricing</a>
+      <a href="#" class="hover:text-orange-600 transition-all hover:translate-x-1 inline-block">Contact</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10">
+    <!-- Hero Section with moving elements -->
+    <div class="max-w-7xl mx-auto px-6 pt-12 md:pt-20 pb-16">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- Left hero text (animations / shimmers) -->
+        <div class="reveal">
+          <div class="inline-block px-4 py-1 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold mb-6 floating-slow">
+            <i class="fas fa-robot mr-1"></i> AI-POWERED KITCHEN INTELLIGENCE
+          </div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+            Elevate Your <span class="gradient-shimmer">Kitchen Operations</span><br>
+            Using AI-Driven Automation
+          </h1>
+          <p class="text-gray-600 text-lg mt-6 leading-relaxed">
+            An innovative culinary platform that simplifies food prep, reduces waste, and enhances efficiency — helping your restaurant grow seamlessly.
+          </p>
+          <div class="flex flex-wrap gap-5 mt-8">
+            <button class="btn-move bg-orange-600 text-white px-7 py-3 rounded-xl font-semibold shadow-lg hover:bg-orange-700 flex items-center gap-2 transition-all"><i class="fas fa-play-circle"></i> Start Free Trial</button>
+            <button class="btn-move border-2 border-orange-600 text-orange-700 px-7 py-3 rounded-xl font-semibold hover:bg-orange-50 flex items-center gap-2 transition-all"><i class="fas fa-calendar-alt"></i> Book a Demo</button>
+          </div>
+        </div>
+
+        <!-- Right side: Animated Dashboard preview (moving cards) -->
+        <div class="relative reveal" style="transition-delay: 0.1s;">
+          <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl p-5 border border-amber-100 floating-element" style="animation-duration: 5s;">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-gray-800"><i class="fas fa-chalkboard-user text-orange-500 mr-1"></i> My Kitchen Dashboard</h3>
+              <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full animate-pulse">LIVE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-gradient-to-br from-orange-50 to-amber-50 p-3 rounded-xl shadow-sm transition-all hover:scale-105">
+                <p class="text-gray-500 text-sm">Revenue Flow</p>
+                <p class="text-2xl font-bold text-gray-800 stat-number" id="statRevenue">$456,000</p>
+                <p class="text-green-600 text-xs flex items-center"><i class="fas fa-arrow-up mr-1"></i> more revenue now</p>
+              </div>
+              <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-3 rounded-xl shadow-sm transition-all hover:scale-105">
+                <p class="text-gray-500 text-sm">Orders Processed</p>
+                <p class="text-2xl font-bold text-gray-800 stat-number" id="statOrders">1,470</p>
+                <p class="text-orange-600 text-xs">+24% vs last month</p>
+              </div>
+              <div class="col-span-2 bg-white p-3 rounded-xl border border-orange-100 flex justify-between items-center">
+                <span class="text-sm"><i class="fas fa-clock text-amber-500"></i> Avg. Prep Time</span>
+                <span class="font-bold">18.4 min <span class="text-green-600 text-xs">▼2.1min</span></span>
+                <span class="text-sm"><i class="fas fa-star text-yellow-400"></i> Satis. 4.9 ★</span>
+              </div>
+            </div>
+            <div class="text-right text-xs text-gray-400 mt-2">real-time kitchen metrics</div>
+          </div>
+          <!-- floating spoon icon -->
+          <div class="absolute -top-8 -right-6 text-orange-300 text-4xl floating-element"><i class="fas fa-utensil-spoon"></i></div>
+          <div class="absolute -bottom-6 -left-8 text-amber-400 text-5xl spin-icon"><i class="fas fa-egg"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trusted Section + moving logos -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-8 border-y border-orange-100/50 bg-white/40 backdrop-blur-sm reveal">
+      <p class="text-center text-gray-500 font-medium text-sm uppercase tracking-wide">Trusted by 10,000+ Teams Worldwide</p>
+      <div class="flex flex-wrap justify-center gap-8 md:gap-16 mt-6 items-center">
+        <div class="logo-item text-gray-500 font-bold text-xl"><i class="fas fa-kitchen-set text-orange-300 mr-1"></i>ChefHub</div>
+        <div class="logo-item text-gray-600 font-semibold"><i class="fas fa-utensils"></i> KitcheSync</div>
+        <div class="logo-item text-gray-700 font-black italic">IPVUM</div>
+        <div class="logo-item text-gray-500 font-medium">logo.ipsum</div>
+        <div class="logo-item text-orange-700 font-bold">FOODFLOW</div>
+        <div class="logo-item text-gray-800"><i class="fas fa-mortar-board"></i> CookAI</div>
+      </div>
+    </div>
+
+    <!-- Accelerate section + animated text -->
+    <div class="max-w-7xl mx-auto px-6 py-16 reveal">
+      <div class="text-center md:text-left md:flex md:justify-between md:items-center gap-8 flex-wrap">
+        <div class="md:w-2/3">
+          <h2 class="text-3xl md:text-4xl font-bold">Accelerate your <span class="bg-orange-100 px-2 inline-block floating-slow">kitchen efficiency</span><br> using streamlined low-code processes.</h2>
+          <p class="text-gray-600 mt-4 text-lg">All the tools you need to optimize operations, enhance productivity, and grow customer satisfaction. Faster, smarter, right at the right moment.</p>
+        </div>
+        <div class="mt-6 md:mt-0">
+          <div class="bg-orange-500/10 rounded-full p-4 inline-block animate-pulse"><i class="fas fa-arrow-right text-orange-600 text-3xl floating-element"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Cards (3 cols) with hover & moving icons -->
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 reveal">
+      <div class="bg-white rounded-2xl p-6 shadow-md border border-amber-100 card-hover-effect transition-all">
+        <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 text-2xl mb-4 floating-slow"><i class="fas fa-brain"></i></div>
+        <h3 class="text-xl font-bold">Quantix AI Solutions</h3>
+        <p class="text-gray-500 mt-2">As powered by AI, our solutions are designed to streamline and enhance your operations — from recipe optimization to real-time food cost tracking.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-md border border-amber-100 card-hover-effect transition-all">
+        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600 text-2xl mb-4 floating-slow"><i class="fas fa-headset"></i></div>
+        <h3 class="text-xl font-bold">Custom Support Solutions</h3>
+        <p class="text-gray-500 mt-2">Many tasks are now automated, allowing chefs and managers to work more efficiently with voice-assisted inventory and automated prep lists.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-md border border-amber-100 card-hover-effect transition-all">
+        <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 text-2xl mb-4 floating-slow"><i class="fas fa-database"></i></div>
+        <h3 class="text-xl font-bold">Data Integration Made Easy</h3>
+        <p class="text-gray-500 mt-2">Easily connect your POS, credit cards, supplier inventory, loans, and investments into a unified kitchen intelligence dashboard.</p>
+      </div>
+    </div>
+
+    <!-- Double feature row (Intelligent Automation & Data Visualization) + animated elements -->
+    <div class="max-w-7xl mx-auto px-6 mt-12 grid md:grid-cols-2 gap-8 reveal">
+      <div class="bg-gradient-to-r from-white to-orange-50 rounded-2xl p-7 flex gap-5 items-start shadow-sm border-l-8 border-orange-400 card-hover-effect">
+        <div class="text-4xl text-orange-500 spin-icon"><i class="fas fa-robot"></i></div>
+        <div>
+          <h3 class="text-2xl font-bold">Intelligent Automation</h3>
+          <p class="text-gray-600 mt-1">Harnessing AI to create workflows that simply tasks and boosts productivity. Reduce food waste by 32% with smart forecasting.</p>
+          <div class="mt-3 flex gap-2 text-sm text-orange-600"><i class="fas fa-chart-line"></i> +41% efficiency <i class="fas fa-utensils ml-2"></i></div>
+        </div>
+      </div>
+      <div class="bg-gradient-to-r from-white to-amber-50 rounded-2xl p-7 flex gap-5 items-start shadow-sm border-l-8 border-amber-400 card-hover-effect">
+        <div class="text-4xl text-amber-500 floating-element"><i class="fas fa-chart-pie"></i></div>
+        <div>
+          <h3 class="text-2xl font-bold">Data Visualization</h3>
+          <p class="text-gray-600 mt-1">Effortlessly visualize and organize complex datasets for clearer insights and quicker decisions. Track ingredient turnover and revenue per dish.</p>
+          <div class="mt-3 text-amber-600 text-sm"><i class="fas fa-chart-simple"></i> Live kitchen analytics</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- bonus dynamic stats counters + extra moving cta (Explore Features) -->
+    <div class="max-w-7xl mx-auto px-6 py-16 reveal text-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-14">
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-orange-100 hover:scale-105 transition-all">
+          <div class="text-3xl text-orange-500"><i class="fas fa-chart-simple"></i></div>
+          <div class="text-2xl md:text-3xl font-black stat-number" id="statMetric1" data-target="124">0</div>
+          <p class="text-gray-500">Active Kitchens</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-orange-100 hover:scale-105 transition-all">
+          <div class="text-3xl text-orange-500"><i class="fas fa-leaf"></i></div>
+          <div class="text-2xl md:text-3xl font-black stat-number" id="statMetric2" data-target="38">0</div>
+          <p class="text-gray-500">Waste Reduction (%)</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-orange-100 hover:scale-105 transition-all">
+          <div class="text-3xl text-orange-500"><i class="fas fa-clock"></i></div>
+          <div class="text-2xl md:text-3xl font-black stat-number" id="statMetric3" data-target="28">0</div>
+          <p class="text-gray-500">Min Prep Saving/Dish</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-orange-100 hover:scale-105 transition-all">
+          <div class="text-3xl text-orange-500"><i class="fas fa-smile"></i></div>
+          <div class="text-2xl md:text-3xl font-black stat-number" id="statMetric4" data-target="98">0</div>
+          <p class="text-gray-500">Chef Satisfaction %</p>
+        </div>
+      </div>
+      
+      <div class="inline-block">
+        <button class="bg-orange-600 text-white px-10 py-4 rounded-full text-lg font-bold shadow-xl btn-move flex items-center gap-3 pulse-ring"><i class="fas fa-magic"></i> Explore Features <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i></button>
+      </div>
+    </div>
+
+    <!-- footer with moving micro elements -->
+    <footer class="border-t border-amber-200 py-10 relative z-10 bg-white/40 backdrop-blur-sm mt-10">
+      <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between gap-6 text-sm text-gray-500">
+        <div class="flex gap-6">
+          <span class="hover:text-orange-600 transition-all inline-flex items-center"><i class="fas fa-utensils mr-1"></i> KitchenAI+</span>
+          <span class="hover:translate-x-1 transition inline-block">© 2025 Culinary Automation</span>
+        </div>
+        <div class="flex gap-5">
+          <i class="fab fa-twitter hover:text-orange-500 hover:rotate-6 transition text-lg"></i>
+          <i class="fab fa-instagram hover:text-orange-500 hover:-rotate-3 transition text-lg"></i>
+          <i class="fab fa-linkedin hover:text-orange-500 hover:scale-110 transition text-lg"></i>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Intersection Observer for scroll-triggered counters and reveal animations
+    const revealElements = document.querySelectorAll('.reveal');
+    const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -20px 0px" };
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    revealElements.forEach(el => revealObserver.observe(el));
+    
+    // Advanced animated counter for stats (dashboard numbers + extra metrics)
+    // For Dashboard Revenue/Orders we directly animate them
+    const animateNumber = (element, start, end, duration = 1500, suffix = '', isCurrency = false) => {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        let currentVal = Math.floor(progress * (end - start) + start);
+        if(isCurrency) {
+          element.innerText = '$' + currentVal.toLocaleString();
+        } else {
+          element.innerText = currentVal.toLocaleString();
+        }
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          if(isCurrency) element.innerText = '$' + end.toLocaleString();
+          else element.innerText = end.toLocaleString();
+        }
+      };
+      window.requestAnimationFrame(step);
+    };
+    
+    // statRevenue -> 456000
+    const revenueEl = document.getElementById('statRevenue');
+    const ordersEl = document.getElementById('statOrders');
+    // set initial visible numbers then trigger counters on load with observer?
+    let revenueAnimated = false, ordersAnimated = false;
+    
+    // extra counters metrics (four cards)
+    const statMetric1 = document.getElementById('statMetric1');
+    const statMetric2 = document.getElementById('statMetric2');
+    const statMetric3 = document.getElementById('statMetric3');
+    const statMetric4 = document.getElementById('statMetric4');
+    
+    const startCounters = () => {
+      if (!revenueAnimated && revenueEl) {
+        revenueAnimated = true;
+        animateNumber(revenueEl, 0, 456000, 1600, '', true);
+      }
+      if (!ordersAnimated && ordersEl) {
+        ordersAnimated = true;
+        animateNumber(ordersEl, 0, 1470, 1400, '');
+      }
+      if (statMetric1 && statMetric1.innerText === '0') {
+        const target1 = parseInt(statMetric1.getAttribute('data-target') || '124');
+        animateNumber(statMetric1, 0, target1, 1300, '');
+      }
+      if (statMetric2 && statMetric2.innerText === '0') {
+        const target2 = parseInt(statMetric2.getAttribute('data-target') || '38');
+        animateNumber(statMetric2, 0, target2, 1300, '');
+      }
+      if (statMetric3 && statMetric3.innerText === '0') {
+        const target3 = parseInt(statMetric3.getAttribute('data-target') || '28');
+        animateNumber(statMetric3, 0, target3, 1300, '');
+      }
+      if (statMetric4 && statMetric4.innerText === '0') {
+        const target4 = parseInt(statMetric4.getAttribute('data-target') || '98');
+        animateNumber(statMetric4, 0, target4, 1300, '');
+      }
+    };
+    
+    // Watch for the bottom counters and dashboard visibility
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCounters();
+          // unobserve all related elements
+          if(revenueEl && ordersEl && statMetric1 && statMetric2 && statMetric3 && statMetric4){
+            counterObserver.unobserve(entry.target);
+          }
+        }
+      });
+    }, { threshold: 0.2 });
+    
+    // target a wrapper that contains both dashboard and metrics sections
+    const triggerSection = document.querySelector('.grid.md\\:grid-cols-3.gap-8'); // first features maybe but better observe main area
+    const dashboardArea = document.querySelector('.bg-white/80.backdrop-blur-sm');
+    if(dashboardArea) counterObserver.observe(dashboardArea);
+    // also observe the bottom stats section:
+    const statsContainer = document.querySelector('.grid.grid-cols-2.md\\:grid-cols-4');
+    if(statsContainer) counterObserver.observe(statsContainer);
+    
+    // Preload behavior: if already visible on load, start after small delay
+    window.addEventListener('load', () => {
+      // check if dashboard in view
+      const rect = dashboardArea?.getBoundingClientRect();
+      if(rect && rect.top < window.innerHeight - 100) startCounters();
+      else {
+        // try after scroll
+        window.addEventListener('scroll', function onScroll(){
+          const dashRect = dashboardArea?.getBoundingClientRect();
+          if(dashRect && dashRect.top < window.innerHeight - 80){
+            startCounters();
+            window.removeEventListener('scroll', onScroll);
+          }
+        });
+      }
+      // also trigger numbers for any visible stats
+      setTimeout(() => {
+        if(statMetric1 && statMetric1.getBoundingClientRect().top < window.innerHeight){
+          startCounters();
+        }
+      }, 400);
+    });
+    
+    // add extra animation to ALL elements - continuous floating classes to many items
+    // already style includes .floating-element, .floating-slow. Add more movement to interactive parts
+    const allCards = document.querySelectorAll('.bg-white, .bg-gradient-to-r');
+    allCards.forEach(card => {
+      card.addEventListener('mouseenter', (e) => {
+        e.currentTarget.style.transition = 'transform 0.25s ease, box-shadow 0.3s';
+      });
+    });
+    // tiny moving effect for icons inside any paragraph or h3
+    document.querySelectorAll('.fas, .far, .fab').forEach(icon => {
+      if(!icon.closest('.spin-icon') && !icon.closest('.floating-element') && !icon.closest('.floating-slow')){
+        icon.style.transition = 'transform 0.2s';
+        icon.addEventListener('mouseover', (e) => {
+          e.target.style.transform = 'rotate(8deg) scale(1.1)';
+          setTimeout(() => { e.target.style.transform = ''; }, 200);
+        });
+      }
+    });
+    // Dynamic movement: background orbs continuous but already moving
+    // additional pulsation to buttons
+    const allBtns = document.querySelectorAll('button');
+    allBtns.forEach(btn => {
+      btn.classList.add('btn-move');
+    });
+    
+    // Simulate moving glow on dashboard elements
+    const dashboardGridItems = document.querySelectorAll('.bg-gradient-to-br');
+    dashboardGridItems.forEach(item => {
+      item.classList.add('transition-all', 'duration-300');
+      item.addEventListener('mousemove', (e) => {
+        const rect = item.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        item.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,165,0,0.1), rgba(255,165,0,0.02))`;
+      });
+      item.addEventListener('mouseleave', () => {
+        item.style.background = '';
+      });
+    });
+    
+    // additional scrolling parallax effect on hero elements (light movement)
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const heroRight = document.querySelector('.relative.reveal:last-child');
+      if(heroRight && scrollY < 500){
+        heroRight.style.transform = `translateY(${scrollY * 0.05}px)`;
+      }
+      const heroLeft = document.querySelector('.reveal:first-child');
+      if(heroLeft && scrollY < 500){
+        heroLeft.style.transform = `translateX(${scrollY * -0.02}px)`;
+      }
+    });
+    
+    // small dynamic for logo row infinite tiny drift
+    const logoContainer = document.querySelector('.flex.flex-wrap.justify-center.gap-8.md\\:gap-16');
+    if(logoContainer){
+      setInterval(() => {
+        logoContainer.style.transform = `translateX(${Math.sin(Date.now() / 4000) * 1.5}px)`;
+      }, 50);
+    }
+  </script>
+</body>
+</html>
